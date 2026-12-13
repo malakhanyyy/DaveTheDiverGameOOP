@@ -31,6 +31,7 @@ public class Customer {
     public void leave(){
         this.clientseatno=-1;// not sure but to make the place empty
     }
+
     public void decreasePatient(int amount){
         this.Clientpatient= this.Clientpatient-amount;
         return Clientpatient;

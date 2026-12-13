@@ -5,7 +5,7 @@ public class Banchochef {
     public Banchochef(double preparationSpeed){
         this.preparationSpeed=preparationSpeed;
     }
-    public boolean completeOrder(){}
+    public boolean completeOrder(){}// still not completed
     public prepareDish( Dish dish,  StockInventory inventory ){
         if (dish==null|| inventory==null)
             return null; //if there is no fish
