@@ -1,14 +1,28 @@
-package SushiBar;
+package sushiBar;
 public class BanchoKnife {
-    private double increasedspeed;
+    private double increasedSpeed;
     public double updateCost;
 
-    public BanchoKnife(double increasedspeed,double updateCost){
-        this.increasedspeed=increasedspeed;
+    public BanchoKnife(double increasedSpeed,double updateCost){
+        this.increasedSpeed=increasedSpeed;
         this.updateCost=updateCost;
     }
 
-    public void setIncreasedspeed(double amount) {
-        this.increasedspeed *= amount;
+    public double getIncreasedSpeed() {
+        return increasedSpeed;
     }
+
+    public double getUpdateCost() {
+        return updateCost;
+    }
+
+    public void addIncreasedSpeed(double amount) {
+        if (amount>0)
+            this.increasedSpeed += amount;}
+
+    public void setUpdateCost(double factor) {
+        if (factor>0)
+            this.updateCost *=factor ;
+    }
+}
 }

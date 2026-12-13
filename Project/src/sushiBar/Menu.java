@@ -1,13 +1,13 @@
-package SushiBar;
+package sushiBar;
 public class Menu {
     public Dish[] availablerecipe;
     private int counter;// how many availaberecipe is added
-    private Dish defaultDish;
+    private final Dish defaultDish;
 
     public Menu(){
         this.availablerecipe= new Dish[1];
         this.counter=0;
-        this.defaultDish=new Dish("seaweed salad",5.00);
+        this.defaultDish=new Dish("seaweed salad",5.00, 0, true);
     }
 
     public Dish getDefaultDish() {
@@ -25,20 +25,24 @@ public class Menu {
     public void expandArray()//update the size of array if it reaches the max size
     {
         Dish[] newArray= new Dish[availablerecipe.length*2];
-        for (i=0;i<availablerecipe.length;i++)
+        for ( int i=0;i<availablerecipe.length;i++)
             newArray[i]=availablerecipe[i];
         availablerecipe=newArray;
     }
-    public void removeRecipe()//missing
+    public boolean removeRecipe( String name)//missing
     {
-        if (name== null)
-            return null;
-
+        if (name == null)
+            return false;
     }
-    public getavailabledish(){
-        if (name== null)
-            return defaultDish;
+
+    public getAvailableDishes(String name){
+        if (name== null || counter==0)
+            return new Dish[]{defaultDish};
         else
-        return availablerecipe;
+        { Dish[] activeDishes = new Dish[counter];
+            for (int i = 0; i < counter; i++) {
+            activeDishes[i] = availablerecipe[i];
+        }
+        return activeDishes;}
     }
 }

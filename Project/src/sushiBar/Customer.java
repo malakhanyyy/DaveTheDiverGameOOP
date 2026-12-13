@@ -1,4 +1,4 @@
-package SushiBar;
+package sushiBar;
 import java.util.Random;
 
 public class Customer {
@@ -7,6 +7,7 @@ public class Customer {
     private int clientseatno;
     final private String name;
     private boolean paid;
+    private final Random random = new Random();
 
     public Customer(int Clientpatient, int customerID,int clientseatno, String name){
         this.Clientpatient=Clientpatient;
@@ -15,14 +16,17 @@ public class Customer {
         this.name=name;
         this.paid=false;
     }
-    public order(Menu menu){
-        if ( menu.getavailabledish==null|| menu.getavailabledish.length ==0)
+    public Dish order (Menu menu){
+        if ( menu==null)
             return null;
-        else
-        {int randomIndex= new Random().nextInt(dish.length);
-            return dish[randomIndex];}
+        Dish[] available = menu.getAvailableDishes();
+
+        {if(available == null || available.length == 0)
+            return null;}
+        int randomIndex = random.nextInt(available.length);
+        return available[randomIndex];//AI
     }
-    public void pay( double amount, Revenue revenue){
+    public void pay( double amount, Reveue revenue){
         if (!paid&& amount>0){
             revenue.updateBalance(amount);
         paid= true;
@@ -33,8 +37,8 @@ public class Customer {
     }
 
     public void decreasePatient(int amount){
-        this.Clientpatient= this.Clientpatient-amount;
-        return Clientpatient;
+        this.Clientpatient -=amount;
+        return this.Clientpatient;
     }
 
     public int getClientseatno() {
@@ -45,5 +49,20 @@ public class Customer {
         return name;
     }
 
-    public void eat(){}// don't know
-}
+    public int getCustomerID() {
+        return customerID;
+    }
+
+    public boolean isPaid() {
+        return paid;
+    }
+
+    public int getClientpatient() {
+        return Clientpatient;
+    }
+
+    public void eat(Dish dish){
+        if (dish != null && dish.isPrepare(false)) {
+            this.paid = false;
+    }// don't know
+}}
