@@ -33,9 +33,12 @@ public class Menu {
     {
         if (name == null)
             return false;
+
+        else
+            return true;
     }
 
-    public getAvailableDishes(String name){
+    public Dish[] AvailableDishes(String name){
         if (name== null || counter==0)
             return new Dish[]{defaultDish};
         else

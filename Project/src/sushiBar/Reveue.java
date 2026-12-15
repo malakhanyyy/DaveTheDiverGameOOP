@@ -1,5 +1,5 @@
 package sushiBar;
-public class Revenue {
+public static class Revenue {
     public double Balance;
     static public double totalEarning;
 

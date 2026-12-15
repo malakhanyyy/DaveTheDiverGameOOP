@@ -53,47 +53,61 @@ public class SushiBar {
         }
     }
 
-    public double calculateprofite(double cost){
+    public double calculateprofite(double cost, double totalExpences){
     this.totalExpences+= cost;
-    return revenue.calculateRevenue(Revenue.totalEarning, Revenue.updateBalance(cost));
+    return revenue.calculateRevenue(Revenue.totalEarning, totalExpences);
     }
-}
-
-    public void manageCustomer(Customer customer) {
-        if (!this.isopen || customer == null) {
-            return  ;
+    public boolean seatCustomer(Customer c) {
+        if (c == null) {
+            return false;
         }
-
-        //  Seat the customer
-        if (customer.getClientSeatNo() < 0 && !seatCustomer(customer)) {
-            return  ; // no empty seats
-        }
-
-        //  order a dish
-        Dish orderedDish = customer.order(menu);
-        if (orderedDish == null ) {
-            customer.decreasePatience(1);
-            if (customer.getClientPatience() == 0) {
-               Customer.leave();
+        for (int i = 0; i < customer.length; i++) {
+            if (customer[i] == null) {
+                customer[i] = c;
+                return true;
             }
+        }
+        return false;
+    }
+
+
+    /*public void manageCustomer(Customer customer) {
+        if (this.isopen ==false  || customer == null) {
             return ;
         }
 
-        // preparesthe dish
-        Dish preparedDish = chefs[0].prepareDish(orderedDish, inventory);
+        //  Seat the customer
+        if (Customer.getClientseatno() < 0 && !seatCustomer(customer)) {
+            return ; // no empty seats
+        }
+
+        //  order a dish
+
+        Dish orderedDish = Customer.order(menu);
+        if (orderedDish == null ) {
+            Customer.decreasePatient(1);
+            if (Customer. getClientpatient() <= 0) {
+                Customer.leave();
+            }
+            return ;
+        }
+        Banchochef banchochef1= new Banchochef(5);
+
+        // preparethe dish
+        //ish preparedDish = banchochef1.prepareDish(orderedDish, inventory);
 
         //  eat, pay, and leave
         if (preparedDish != null && preparedDish.isPrepared()) {
-            customer.eat(preparedDish);
-            customer.pay(preparedDish.getPrice(), revenue);
+            Customer.eat(preparedDish);
+            Customer.pay(preparedDish.getPrice(), this. revenue);
             this.rating += 1; // rating increase
             Customer.leave();
         } else {
             // Out of stock
-            customer.decreasePatience(2);
-            if (customer.getClientPatience() == 0) {
+            Customer.decreasePatient(2);
+            if (Customer.getClientPatience() <= 0) {
                 this.rating -= 1;
                 Customer.leave();
             }
-        }
+        }*/
     }

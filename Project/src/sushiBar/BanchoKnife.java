@@ -25,4 +25,3 @@ public class BanchoKnife {
             this.updateCost *=factor ;
     }
 }
-}

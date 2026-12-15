@@ -6,7 +6,7 @@ public class Dish {
     final  public int requiredQuantity;
     private boolean isPrepared;
 
-    public Dish(String name, double price,/*String requirefish*/, int requiredQuantity,boolean isprepared) {
+    public Dish(String name, double price /*String requirefish*/, int requiredQuantity,boolean isprepared) {
         this.name = name;
         this.price = price;
         //this.requirefish=requirefish;

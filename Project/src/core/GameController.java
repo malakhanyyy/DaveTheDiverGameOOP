@@ -1,11 +1,11 @@
 package core;
 
-import ocean.Ocean;
+//import ocean.Ocean;
 import diving.DivingSuit;
 import diving.OxygenTank;
-import restaurant.SushiBar;
-import restaurant.Dish;
-import restaurant.Menu;
+import sushiBar.SushiBar;
+import sushiBar.Dish;
+import sushiBar.Menu;
 
 
 public class GameController {
@@ -13,26 +13,26 @@ public class GameController {
     private final int rushHourSeconds=90;
 
     private final int revenueGoal;
-    private Ocean ocean;
-    private SushiBar bar;
-    private Dish  dish;
-    private Menu menu;
+    //private Ocean ocean;
+    private SushiBar sushiBar1;
+    private Dish  Dish1;
+    private Menu Menu1;
     public DivingSuit suit;
-    private Dave dave;
+    //private Dave dave;
     private DayNightCycle cycle;
     private OxygenTank tank;
 
 public GameController(int revenueGoal)
 {
     this.revenueGoal=revenueGoal;
-    this.ocean=new Ocean();
-    this.bar=new SushiBar();
-    this.dish=new Dish();
-    this.menu=new Menu();
+    //this.ocean=new Ocean();
+    this.sushiBar1=new SushiBar();
+    this.Dish1=new Dish();
+    this.Menu1=new Menu();
     this.suit=new DivingSuit();
-    this.dave=new Dave();
-    this.cycle=new DayNightCycle();
-    this.tank= new OxygenTank();
+    //this.dave=new Dave();
+    this.cycle=new DayNightCycle(int currentDay,double timeRemaining,boolean isMorning);
+    this.tank= new OxygenTank(int oxygenConsumingRate,int maxOxygen,int currentOxygenLevel);
 
 }
 public void startGame()
@@ -56,9 +56,9 @@ public boolean checkWinCondition(double totalRevenue)
 return cycle.isFinished()&&totalRevenue>=revenueGoal;
 }
 
-    public Ocean getOcean() {
-        return ocean;
-    }
+    //public Ocean getOcean() {
+     //   return ocean;
+    //}
 
     public int getRevenueGoal() {
         return revenueGoal;

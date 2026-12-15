@@ -19,14 +19,14 @@ public class Customer {
     public Dish order (Menu menu){
         if ( menu==null)
             return null;
-        Dish[] available = menu.getAvailableDishes();
+        Dish[] available = menu.AvailableDishes(name);
 
         {if(available == null || available.length == 0)
             return null;}
         int randomIndex = random.nextInt(available.length);
         return available[randomIndex];//AI
     }
-    public void pay( double amount, Reveue revenue){
+    public void pay( double amount, Revenue revenue){
         if (!paid&& amount>0){
             revenue.updateBalance(amount);
         paid= true;
@@ -36,7 +36,7 @@ public class Customer {
         this.clientseatno=-1;// not sure but to make the place empty
     }
 
-    public void decreasePatient(int amount){
+    public double decreasePatience (int amount){
         this.Clientpatient -=amount;
         return this.Clientpatient;
     }
